@@ -11,7 +11,7 @@ live in Word and Excel.
 The name is the ditto machine, the old spirit duplicator: the source and the
 built document are two pulls of the same master, not a copy.
 
-ditto reimplements nothing. It conducts tools that already exist —
+ditto reimplements nothing. It conducts tools that already exist:
 [this2that](https://github.com/excelano/this2that)
 for Markdown and CSV conversion, [cleave](https://github.com/excelano/axe) for
 portable HTML, and [xsync](https://github.com/excelano/xfiles) for the
@@ -21,7 +21,7 @@ missing.
 ## The manifest is authoritative
 
 `Ditto.toml` lists every deliverable. If a file is not listed, it is not
-built — there is no implicit globbing. Each target names an input under `src/`,
+built. There is no implicit globbing. Each target names an input under `src/`,
 an output under `dist/`, and optionally a style template, a view, or a custom
 converter.
 
@@ -142,7 +142,7 @@ Office files on upload, and the exit codes.
 
 ## Install
 
-Every install line below ends with `ditto --install-skill`. That installs the [Claude Code skill](#use-it-from-claude-code) alongside the binary. Drop it if you do not use Claude Code — the CLI itself does not need it.
+Every install line below ends with `ditto --install-skill`. That installs the [Claude Code skill](#use-it-from-claude-code) alongside the binary. Drop it if you do not use Claude Code; the CLI itself does not need it.
 
 On Debian and Ubuntu, install from the Excelano apt repo so ditto updates with
 the rest of your system. Add the repo once, then install:
@@ -160,7 +160,7 @@ go install github.com/excelano/ditto@latest && ditto --install-skill
 
 That lands `ditto` in `$GOBIN` (usually `~/go/bin`). macOS ships its own
 `/usr/bin/ditto`, so on that platform whichever directory comes first on your
-`PATH` decides which one runs — put `$GOBIN` ahead of `/usr/bin` deliberately, or
+`PATH` decides which one runs: put `$GOBIN` ahead of `/usr/bin` deliberately, or
 build under a name of your choosing instead:
 
 ```sh
@@ -169,9 +169,9 @@ go build -o ~/bin/ditto .
 
 ditto is a single Go binary with no runtime dependencies of its own; the
 converters it calls are separate packages. `apt install ditto` recommends
-both of them — [this2that](https://github.com/excelano/this2that),
+both of them ([this2that](https://github.com/excelano/this2that),
 which supplies `md2docx`, `md2pptx`, and `csv2xlsx` and pulls in pandoc, and
-[cleave](https://github.com/excelano/axe), which bakes the portable HTML — so
+[cleave](https://github.com/excelano/axe), which bakes the portable HTML), so
 every built-in output format works out of the box. `xsync` is suggested rather
 than recommended, since it is needed only to publish; install it with
 `apt install xfiles`. `ditto check` names whichever are missing.
@@ -194,7 +194,7 @@ unchanged skill reports `already current` and nothing is written.
 Restart Claude Code afterwards, since skills are discovered at session start.
 
 The skill is compiled into the binary, so this works the same however you
-installed ditto — apt, `go install`, or a build from source.
+installed ditto: apt, `go install`, or a build from source.
 
 The agent then reaches for `ditto build`/`ditto publish` on a manifest-governed
 deliverable set, and hands a genuine one-off conversion straight to the
